@@ -1,0 +1,43 @@
+{
+  "model_terpilih": "convnext_tiny.fb_in22k_ft_in1k",
+  "class_names": [
+    "cardboard",
+    "glass",
+    "metal",
+    "paper",
+    "plastic",
+    "trash"
+  ],
+  "config": {
+    "checkpoint_lama": "/content/hasil_model/best_model.pth",
+    "folder_data_baru": "/content/data_baru",
+    "zip_data_baru": "",
+    "folder_keluaran": "/content/hasil_model_v2",
+    "pakai_data_lama": true,
+    "gambar_lama_per_kelas": 150,
+    "gambar_uji_lama_per_kelas": 40,
+    "epochs": 6,
+    "batch_size": 16,
+    "lr_backbone": 1e-05,
+    "lr_head": 0.0001,
+    "weight_decay": 0.01,
+    "label_smoothing": 0.05,
+    "porsi_data_baru": 0.4,
+    "bekukan_lapisan_awal": true,
+    "val_ratio_baru": 0.25,
+    "toleransi_lupa": 3.0
+  },
+  "jumlah_gambar_baru": 41,
+  "sebelum": {
+    "akurasi_data_lama": 97.91666666666666,
+    "akurasi_data_baru": 70.0
+  },
+  "sesudah": {
+    "akurasi_data_lama": 97.91666666666666,
+    "akurasi_data_baru": 100.0
+  },
+  "hasil_test": {
+    "accuracy": 0.9791666666666665
+  },
+  "layak_dipakai": true
+}

@@ -1,0 +1,45 @@
+# Kunci "version" di bawah WAJIB bagi docker-compose v1 (perintah dengan tanda
+# hubung). Tanpa kunci itu, v1 membaca berkas ini memakai format lama lalu gagal:
+#   ERROR: Unsupported config option for services: 'backend'
+# Docker Compose v2 (perintah "docker compose", tanpa tanda hubung) tidak
+# membutuhkannya dan hanya memberi peringatan "version is obsolete" - aman.
+# Nilai "3" dipilih karena didukung semua versi Docker, lama maupun baru.
+version: "3"
+
+services:
+  backend:
+    build: ./backend
+    container_name: pilah-backend
+    environment:
+      MODEL_DIR: /app/models
+      TOP_K: "3"
+      LOW_CONFIDENCE: "55"
+      MAX_FILES_PER_REQUEST: "12"
+      # Frontend diakses lewat nginx di port 8080
+      ALLOWED_ORIGINS: "http://localhost:8080,http://127.0.0.1:8080"
+      # Membatasi PyTorch ke satu thread. Lihat catatan security_opt di bawah.
+      TORCH_THREADS: "1"
+    security_opt:
+      # Melonggarkan penyaring syscall bawaan Docker untuk kontainer ini.
+      # Docker Desktop lama (kernel 4.x) memblokir syscall "clone3" yang dipakai
+      # pustaka C modern untuk membuat thread. Akibatnya backend menyala normal,
+      # lalu mati dengan kode 139 begitu ada permintaan pertama masuk, dan nginx
+      # menjawab 502. Baris ini menghilangkan blokir tersebut.
+      # Sudah memperbarui Docker Desktop? Baris ini boleh dihapus.
+      - seccomp:unconfined
+    volumes:
+      # Folder model dipasang read-only; ganti isinya tanpa perlu build ulang.
+      - ./backend/models:/app/models:ro
+    ports:
+      # Dibuka agar Anda bisa membuka /docs langsung. Boleh dihapus bila tidak perlu.
+      - "8000:8000"
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: pilah-frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+    restart: unless-stopped

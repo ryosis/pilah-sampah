@@ -1,0 +1,12 @@
+Letakkan file model hasil training di folder ini:
+
+    best_model.pth        (wajib bila tidak ada model_full.pt)
+    model_full.pt         (TorchScript - lebih ringan, dipakai lebih dulu bila ada)
+    labels.json           (opsional, tapi WAJIB bila hanya ada model_full.pt)
+    training_info.json    (opsional - dipakai untuk menampilkan akurasi di header)
+
+Salin dari folder hasil training Colab Anda, mis.
+    final-20260811T075542Z_model\final\
+
+Backend memilih otomatis: bila model_full.pt ada, itu yang dipakai
+(tidak butuh library timm). Bila tidak, dipakai best_model.pth + timm.

@@ -1,0 +1,17 @@
+# --- API ---------------------------------------------------------------
+fastapi==0.118.0
+uvicorn[standard]==0.37.0
+python-multipart==0.0.20
+
+# --- Gambar ------------------------------------------------------------
+pillow==11.3.0
+
+# --- Model -------------------------------------------------------------
+# Versi CPU jauh lebih kecil (~200 MB) daripada versi CUDA (~2,5 GB).
+# Untuk instalasi manual di luar Docker:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+torch>=2.4
+torchvision>=0.19
+
+# Hanya dibutuhkan bila backend memakai best_model.pth (bukan TorchScript).
+timm>=1.0
